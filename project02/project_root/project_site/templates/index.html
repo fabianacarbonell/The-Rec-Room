@@ -1,19 +1,31 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+
     <head>
         <meta charset="UTF-8">
-        <title>Home Page</title>
-         <!-- add favicon and stylesheet here -->
+        <title>{% block title %}Untitled Document{% endblock title %}</title>
+        <link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
+        <link href="{% static 'favicon.ico' %}" rel="icon" type="image/x-icon">
     </head>
 
     <body>
-        {% block header %}
             <h1>The Rec Room</h1>
-        {% endblock header %}
+        <nav>
+            <ul>
+                {% for page in page_list %}
+                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+            {% endfor %}
+        
+            </ul>
+        </nav>
 
         {% block body %}
             <p>home page</p>
         {% endblock body %}
+
+        <footer id="footer">
+            Copyright &copy; The Rec Room
+        </footer>
 
     </body>
 </html>

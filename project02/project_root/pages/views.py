@@ -20,5 +20,6 @@ def content(request, pagename=''):
     context = {
         'title': pg.title,
         'bodycontents': pg.bodycontent,
+        'page_list': Page.objects.all(),
     }
     return render(request, 'pages/content.html', context)

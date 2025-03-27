@@ -1,1 +1,46 @@
 @charset "utf-8";
+
+#nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, #585b49, #6A704C);
+    padding: 15px 0;
+    width: 100%;
+    position: relative;
+}
+
+#nav ul {
+    background: none;
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+#nav li {
+    background: none;
+    display: flex;
+    align-items: center;
+    padding: 5px 20px;
+}
+
+#nav li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1em;
+    display: block;
+    border-radius: 25px;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+#nav li:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    transition: .3s ease-in;
+    transform: scale(1.1);
+}
