@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Rating</title>
+    </head>
+    <body>
+
+        <h3>Hello</h3>
+
+        <p>Rate the movies!!</p>
+
+        <h2>Rate the TV Shows You've Seen</h2>
+
+        <form>
+          <table>
+            <tr>
+              <th>Show</th>
+              <th>Your Rating</th>
+            </tr>
+            {% for show in tvshows %}
+            <tr>
+              <td>{{ show.tvshow_name }}</td>
+              <td>
+                <input type="number" min="1" max="5" placeholder="1–5 or blank">
+              </td>
+            </tr>
+            {% endfor %}
+          </table>
+          <br>
+          <a href="{% url 'recs' %}">
+            <button type="button">Get Recommendation</button>
+          </a>
+        </form>
+
+    </body>
+</html>
