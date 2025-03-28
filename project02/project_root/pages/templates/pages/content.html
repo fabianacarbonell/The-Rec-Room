@@ -12,4 +12,15 @@
 {% endautoescape %}
 <p>{{ bodycontents }}</p>
 {% endautoescape %}
+
+{% if show %}
+<div class="recommendation">
+  <h3>{{ show.name }}</h3>
+  <img src="{{ show.image.medium }}" alt="{{ show.name }}">
+  <div class="summary">{{ show.summary|safe }}</div>
+</div>
+{% else %}
+<p>No show found for this page.</p>
+{% endif %}
+
 {% endblock body %}
