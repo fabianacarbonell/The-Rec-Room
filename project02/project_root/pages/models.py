@@ -6,6 +6,7 @@ class Page(models.Model):
     title = models.CharField(max_length=60)
     permalink = models.CharField(max_length=12, unique=True)
     bodycontent = models.TextField('Page Content', blank=True)
+    pic = models.ImageField(default = 'placeholder.png', blank = True)
 
 
     def __str__(self):

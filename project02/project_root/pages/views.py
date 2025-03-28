@@ -21,5 +21,6 @@ def content(request, pagename=''):
         'title': pg.title,
         'bodycontents': pg.bodycontent,
         'page_list': Page.objects.all(),
+        'pic': pg.pic,
     }
     return render(request, 'pages/content.html', context)
