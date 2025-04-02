@@ -18,9 +18,9 @@ def index(request, pagename=''):
 
 # content views
 SHOWS_BY_PAGE = {
-    '/rec1': 161,   #Dexter
-    '/rec2': 5,  # True Detective
-    '/rec3': 305,  # Black Mirror
+    '/rec1': 169,   #Breaking bad
+    '/rec2': 179,  # The Wire
+    '/rec3': 527,  # The Sopranos
 }
 
 def content(request, pagename=''):

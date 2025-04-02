@@ -5,22 +5,35 @@
 {% endblock title %}
 
 {% block body %}
-<h1>{{ title }}</h1>
 {% autoescape off %}
-{% autoescape off %}
-<img src="{{ pic.url }}"/>
-{% endautoescape %}
 <p>{{ bodycontents }}</p>
 {% endautoescape %}
 
-{% if show %}
-<div class="recommendation">
-  <h3>{{ show.name }}</h3>
-  <img src="{{ show.image.medium }}" alt="{{ show.name }}">
+  <div class="title-wrapper">
+    <div class="line"></div>
+    <h1 class="title">{{ show.name }}</h1>
+    <div class="line"></div>
+  </div>
+
+  <div class="content-wrapper">
+
+    <img src="{{ show.image.medium }}" alt="{{ show.name }}" class="poster">
+
+    <div class="info-box">
+      <h2>Show Info</h2>
+      <p><strong>Rating:</strong> {{ show.rating.average }} (IMDb)</p>
+      <p><strong>Seasons:</strong> {{ seasons }}</p>
+      <p><strong>Total Episodes:</strong> {{ episodes }}</p>
+      <p><strong>Status:</strong> {{ show.status }}</p>
+      
+    </div>
+
+  </div>
+
   <div class="summary">{{ show.summary|safe }}</div>
-</div>
-{% else %}
-<p>No show found for this page.</p>
-{% endif %}
+
+  {% autoescape off %}
+  <img src="{{ pic.url }}"/>
+  {% endautoescape %}
 
 {% endblock body %}
