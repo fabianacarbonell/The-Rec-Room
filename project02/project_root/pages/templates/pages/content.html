@@ -1,17 +1,16 @@
 {% extends "index.html" %}
 {% load static %}
+
 {% block title %}
 	{{ title }}
 {% endblock title %}
 
-{% block body %}
-{% autoescape off %}
-<p>{{ bodycontents }}</p>
-{% endautoescape %}
+<h1>{% block headertitle %}The Rec Room - {{ title }}{% endblock headertitle %}</h1>
 
+{% block body %}
   <div class="title-wrapper">
     <div class="line"></div>
-    <h1 class="title">{{ show.name }}</h1>
+    <h1 class="name">{{ show.name }}</h1>
     <div class="line"></div>
   </div>
 
@@ -25,6 +24,8 @@
       <p><strong>Seasons:</strong> {{ seasons }}</p>
       <p><strong>Total Episodes:</strong> {{ episodes }}</p>
       <p><strong>Status:</strong> {{ show.status }}</p>
+      <p><strong>Genres:</strong> {{ show.genres }}</p>
+
       
     </div>
 
@@ -32,8 +33,5 @@
 
   <div class="summary">{{ show.summary|safe }}</div>
 
-  {% autoescape off %}
-  <img src="{{ pic.url }}"/>
-  {% endautoescape %}
 
 {% endblock body %}

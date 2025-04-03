@@ -35,7 +35,6 @@ body {
   padding-bottom: 15px;
 }
 
-/* Title box */
 .title {
   background-color: rgba(0, 0, 0, 0.463);
   margin: 0 20px;
@@ -43,35 +42,23 @@ body {
   color: #fff;
 }
 
-/* Navbar styles */
 .navbar {
   position: fixed;
   top: 0;
   width: 100%;
   background-color: #0d0d0d;
   z-index: 1000;
-}
-
-#nav {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  padding: 3px;
+  padding: 5px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(90deg, #585b49, #6a704c);
-  padding: 15px 0;
-  width: 100%;
-  position: relative;
 }
 
 .navbar ul {
-  background: none;
   list-style: none;
   display: flex;
-  gap: 25px;
-  margin: 0;
-  padding: 0;
-  width: 100%;
+  gap: 1.5rem;
 }
 
 .navbar ul li a {
@@ -85,37 +72,22 @@ body {
   color: #efb319;
 }
 
-/* Nav list items inside #nav */
-#nav li {
-  background: none;
+.title-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 40px 0;
-  padding: 5px 20px;
 }
 
-#nav li a {
-  text-decoration: none;
-  color: white;
+.name {
+  margin: 0 20px;
+  font-size: 2rem;
+  color: #fff;
   font-weight: bold;
   white-space: nowrap;
-  font-size: 1em;
-  display: block;
-  border-radius: 25px;
-  align-items: center;
-  transition: background-color 0.3s ease, transform 0.2s;
 }
 
-/* Nav item hover effect */
-#nav li:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 30px;
-  transition: 0.3s ease-in;
-  transform: scale(1.1);
-}
 
-/* Line divider */
 .line {
   flex-grow: 1;
   height: 2px;
@@ -123,7 +95,7 @@ body {
   max-width: 200px;
 }
 
-/* Content section */
+
 .content-wrapper {
   display: flex;
   justify-content: space-between;
@@ -132,6 +104,8 @@ body {
   margin: 0 auto;
   padding: 0 20px;
   gap: 40px;
+  margin-left: 400px;
+
 }
 
 .info-box {
@@ -172,3 +146,4 @@ body {
     max-width: 100%;
   }
 }
+

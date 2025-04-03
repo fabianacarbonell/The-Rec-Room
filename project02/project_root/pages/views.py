@@ -46,5 +46,7 @@ def content(request, pagename=''):
         'page_list': Page.objects.all(),
         'pic': pg.pic,
         'show': show,
+        'seasons': pg.seasons,
+        'episodes': pg.episodes
     }
     return render(request, 'pages/content.html', context)
