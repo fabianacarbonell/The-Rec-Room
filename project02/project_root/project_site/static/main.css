@@ -15,25 +15,23 @@ body {
   text-align: center;
 }
 
-.header h1 {
+.index-title {
   padding-top: 50px;
   font-size: 70px;
   padding-bottom: 30px;
 }
 
-.header button {
-  background-color: #0d0d0d;
-  border-radius: 5px;
+.content-sub {
+  padding-top: 50px;
+  padding-bottom: 0.5px;
+  text-decoration: underline;
 }
 
-.header a {
-  font-size: 20px;
-  text-decoration: none;
-  color: #efb319;
-  padding: 10px;
-  padding-top: 15px;
-  padding-bottom: 15px;
+.content-title {
+  font-size: 70px;
+  padding-top: 0.5px;
 }
+
 
 .title {
   background-color: rgba(0, 0, 0, 0.463);

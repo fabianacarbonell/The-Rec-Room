@@ -5,7 +5,8 @@
 	{{ title }}
 {% endblock title %}
 
-<h1>{% block headertitle %}The Rec Room - {{ title }}{% endblock headertitle %}</h1>
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">{{ title }}</h1>{% endblock headertitle %}
 
 {% block body %}
   <div class="title-wrapper">
