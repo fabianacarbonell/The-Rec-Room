@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Untitled Document{% endblock title %}</title>
+        <title>{% block title %}{{ title }}{% endblock title %}</title>
         <link href="{% static 'main.css' %}" rel="stylesheet" type="text/css">
         <link href="{% static 'favicon.ico' %}" rel="icon" type="image/x-icon">
     </head>
@@ -32,49 +32,80 @@
         {% block body %}
             <!-- Homepage Content -->
             <section id="hero">
-                <h2>Your Weekly Dose of Must-Watch TV</h2>
-                <p>Tired of endlessly scrolling through streaming platforms? At <strong>The Rec Room</strong>, we handpick the best TV shows across different genres—one theme each week—so you never run out of great content.</p>
-                <div class="current-pick">
-                    <p><strong>This Week’s Genre:</strong> <span id="current-genre">Crime</span></p>
-                    <a href="#weekly-picks" class="button">See This Week’s Picks</a>
+                <div class="intro-desc">
+                    <h2>Your Weekly Dose of Must-Watch TV</h2>
+                    <p>Tired of endlessly scrolling through streaming platforms? At <strong>The Rec Room</strong>, we handpick the best TV shows across different genres—one theme each week—so you never run out of great content.</p>
+                    <div class="current-pick">
+                        <div class="title-wrapper">
+                            <div class="line"></div>
+                            <h2 class="nameh2">This Weeks Genre:<br>Crime</h2>
+                            <div class="line"></div>
+                        </div>
+                    </div>
                 </div>
+                    <div class="rec-picks">
+                        <p>Take a look at this weeks picks:</p>
+                        <ul>
+                            {% for page in page_list %}
+                              {% if page.permalink != "/" %}
+                                    <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+                              {% endif %}
+                            {% endfor %}
+                          </ul>
+                          <p>Find your next show by rating these shows:</p>
+                          <ul>
+                            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+                          </ul>
+                    </div>
+                
             </section>
 
             <!-- About Us Section -->
-            <!-- <section id="about">-->
-                <h2>About Us</h2>
-                <!-- <div class="about-content"> -->
+            <section>
+                <div class="title-wrapper">
+                    <div class="line"></div>
+                    <h2 class="nameh2">About Us</h2>
+                    <div class="line"></div>
+                  </div>
+                
+                <div class="about-content">
                     <h3>Who We Are</h3>
-                    <p>At <strong>The Rec Room</strong>, we’re passionate about great television. Our team of TV enthusiasts scours through the latest releases, hidden gems, and timeless classics to bring you <strong>weekly recommendations</strong> that match your mood.</p>
+                    <p>At <strong>The Rec Room</strong>, we’re passionate about great television. Our team of TV show enthusiasts searches through the latest releases, hidden gems, and timeless classics to bring you <strong>weekly recommendations</strong> that match your mood.</p>
                     
                     <h3>What We Do</h3>
-                    <p>Every week, we focus on a <strong>new genre</strong>—whether it’s gripping thrillers, laugh-out-loud comedies, mind-bending sci-fi, or heartwarming dramas. We curate a shortlist of the best shows so you can spend less time searching and more time watching.</p>
+                    <p>Every week, we focus on a <strong>new genre</strong>—whether it’s thrillers, comedies, sci-fi, or dramas. We curate a shortlist of the best shows so you can spend less time searching and more time watching.</p>
                     
                     <h3>Why Trust Us?</h3>
                     <ul>
-                        <li>🎬 <strong>No Spoilers, Just Pure Recommendations</strong></li>
+                        <li>🎬 <strong>No Spoilers, Just Recommendations</strong></li>
                         <li>🔄 <strong>Fresh Picks Every Week</strong> – No repeats!</li>
-                        <li>🎯 <strong>Diverse Genres</strong> – Something for every taste</li>
-                        <li>💡 <strong>Bonus Insights</strong> – Why each show is worth your time</li>
+                        <li>🎯 <strong>All the Genres</strong> – Something for every taste</li>
+                        <li>💡 <strong>Great Insights</strong> – Why each show is worth your time</li>
                     </ul>
-                    <p>Join our community of TV lovers and never face <em>"What should I watch?"</em> again!</p>
-                    <a href="#weekly-picks" class="button">Explore This Week’s Genre</a>
                 </div>
             </section>
 
             <!-- How It Works -->
-            <!-- <section id="how-it-works"> -->
-                <h2>How It Works</h2>
+            <section>
+                <div class="title-wrapper">
+                    <div class="line"></div>
+                    <h2 class="nameh2">How It Works</h2>
+                    <div class="line"></div>
+                  </div>
                 <ol>
                     <li><strong>Pick a Genre</strong> – We highlight a different theme weekly.</li>
                     <li><strong>Get Curated Picks</strong> – Only the best shows make the cut.</li>
                     <li><strong>Binge & Enjoy</strong> – No decision fatigue, just great TV.</li>
+                    <li><strong>Find Shows to add to your TBR</strong> – Rate some shows and we will give you a recommendation based on your likes & dislikes.</li>
                 </ol>
             </section>
 
-            <!-- Newsletter Signup -->
-            <!-- <section id="subscribe"> -->
-                <h2>Subscribe for Updates</h2>
+            <section class="news">
+                <div class="title-wrapper">
+                    <div class="line"></div>
+                    <h2 class="nameh2">Subscribe for Updates</h2>
+                    <div class="line"></div>
+                </div>
                 <p>Don’t miss out! Get our weekly recommendations straight to your inbox.</p>
                 <form action="#" method="post">
                     <input type="email" placeholder="Your Email" required>
@@ -82,16 +113,22 @@
                 </form>
             </section>
 
-            <!-- Social Links -->
-            <section id="social">
-                <h2>Follow Us</h2>
-                <p>Stay updated with the latest picks and TV trends.</p>
+            <section class="social">
+                <div class="title-wrapper">
+                    <div class="line"></div>
+                    <h2 class="nameh2">Follow Us</h2>
+                    <div class="line"></div>
+                  </div>
+                <p>Stay updated with the latest picks and TV show trends.</p>
                 <div class="social-links">
                     <a href="#" class="social-icon"> Instagram</a>
                     <a href="#" class="social-icon"> Twitter</a>
                     <a href="#" class="social-icon"> Facebook</a>
                 </div>
             </section>
+            <br>
+            <br>
+            <br>
         {% endblock body %}
 
         <footer id="footer">

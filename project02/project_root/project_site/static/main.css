@@ -85,6 +85,20 @@ body {
   white-space: nowrap;
 }
 
+.nameh2{
+  margin: 0 20px;
+  color: #fff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nameh3{
+  margin: 0 20px;
+  color: #fff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
 
 .line {
   flex-grow: 1;
@@ -128,22 +142,6 @@ body {
   border-radius: 10px;
 }
 
-/* Responsive styles */
-@media (max-width: 768px) {
-  .content-wrapper {
-    flex-direction: column-reverse;
-    align-items: center;
-    text-align: center;
-  }
-
-  .info-box {
-    max-width: 100%;
-  }
-
-  .poster {
-    max-width: 100%;
-  }
-}
 
 form {
   width: 60%;
@@ -183,6 +181,21 @@ form th, form td {
   color: #efb319;
 }
 
+.r-button {
+  background-color: #0d0d0d;
+  border-color: #ccc;
+  color: #ccc;
+  border-radius: 5px;
+  max-width: 400px;
+  font-size: 15px;
+  padding: 10px;
+  font-weight: bolder;
+}
+
+.r-button:hover {
+  background-color: #3d3d3d;
+}
+
 
 .intro {
   max-width: 850px;
@@ -190,3 +203,87 @@ form th, form td {
   text-align: center;
 }
 
+.summary {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 30px;
+}
+
+
+.comment {
+  margin-left: 20px;
+  text-align: center;
+}
+
+.comment h3{
+  padding-bottom: 2px;
+}
+
+.show-rev {
+  padding-top: 1px;
+}
+
+.about-content {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.about-content h3 {
+  text-decoration: underline;
+}
+
+.indi-rec {
+  background-color: #efb319;
+  color: #0d0d0d;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+
+.rec-picks ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;   
+  text-align: center; 
+}
+
+.rec-picks ul li {
+  display: inline-block;
+  margin: 20px;
+  padding: 20px; 
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+.rec-picks ul li a {
+  display: block; 
+  text-decoration: none;
+  color: #ccc;
+  font-weight: bold; 
+  text-align: center;
+}
+
+.rec-picks ul li:hover {
+  background-color: #3d3d3d;
+}
+.rec-picks p{
+  text-align: center;
+}
+
+.news p {
+  text-align: center;
+}
+
+.social{
+  text-align: center;
+}
+
+.intro-desc {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+.current-pick {
+  text-align: center;
+}
