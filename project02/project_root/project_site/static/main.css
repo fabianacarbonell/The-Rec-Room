@@ -145,3 +145,48 @@ body {
   }
 }
 
+form {
+  width: 60%;
+  margin: 50px auto;
+  text-align: center;
+}
+
+form table {
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+form th, form td {
+  padding: 12px;
+}
+
+.star-rating {
+  direction: rtl; 
+  display: inline-block;
+  font-size: 1.5em;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  color: #ddd; 
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #efb319;
+}
+
+.star-rating input:checked ~ label {
+  color: #efb319;
+}
+
+
+.intro {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+

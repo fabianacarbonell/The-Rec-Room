@@ -23,11 +23,28 @@
 
 {% block body %}
 
-<h3>Hello</h3>
+        <div class="title-wrapper">
+          <div class="line"></div>
+          <h1 class="name">Rate the Shows!</h1>
+          <div class="line"></div>
+        </div>
 
-        <p>Rate the movies!!</p>
-
-        <h2>Rate the TV Shows You've Seen</h2>
+        <div class="intro">
+          <p>Have you finished the show you were watching and now you're dreading
+            the process of finding another show that you will love as much as your last?
+            <br>
+            <br>
+            <br>
+            Well dont worry because here you can rate the shows you have previously watched
+            and we will give you a recommendation we are sure you will love!
+            <br>
+            <br>
+            <br>
+            So common! Rate the shows you have watched between 1-5 stars and see
+            what will be next on your watch list! Don't worry if you haven't watched a show in the list, you can just skip it and go onto the next :)
+        
+          </p>
+        </div>
 
         <form>
           <table>
@@ -39,7 +56,18 @@
             <tr>
               <td>{{ show.tvshow_name }}</td>
               <td>
-                <input type="number" min="1" max="5" placeholder="1–5 or blank">
+                <div class="star-rating">
+                  <input type="radio" id="star5-{{ show.id }}" name="rating-{{ show.id }}" value="5">
+                  <label for="star5-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star4-{{ show.id }}" name="rating-{{ show.id }}" value="4">
+                  <label for="star4-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star3-{{ show.id }}" name="rating-{{ show.id }}" value="3">
+                  <label for="star3-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star2-{{ show.id }}" name="rating-{{ show.id }}" value="2">
+                  <label for="star2-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star1-{{ show.id }}" name="rating-{{ show.id }}" value="1">
+                  <label for="star1-{{ show.id }}">&#9733;</label>
+                </div>
               </td>
             </tr>
             {% endfor %}
