@@ -1,0 +1,37 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Delete Show{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Delete Show</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+      
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+    <h2>Delete Show</h2>
+            <form method="post">
+                <div>
+                {% csrf_token %}
+                <p>Are you sure you want to delete "{{ show.title }}"?</p>
+                <input type="submit" value="Confirm" />
+                </div>
+            </form>
+
+{% endblock body %}

@@ -17,9 +17,14 @@
 </div>
 
 {% if submitted %}
-    <p class="success">
-    Your message was submitted successfully. Thank you.
-    </p>
+    <div class="succ">
+        <p class="success">
+        Your message was submitted successfully. <br><br>Thank you! :)
+        </p>
+        <div class="homebutton">
+            <button class="h-button"><a href="{% url 'pages-index' %}">Back to Home Page</a></button>
+        </div>
+    </div>
 
 {% else %}
     <form action="" method="post" novalidate>

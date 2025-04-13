@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Sign Up/ Log In{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Sign Up/ Log In</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'signup_login' %}">Sign up/ Log in</a></li>
+      
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+    <h2>Sign Up</h2>
+    <form method="post">
+    {% csrf_token %}
+    {{ signup_form.as_p }}
+    <button type="submit" name="signup">Sign Up</button>
+    </form>
+
+    <h2>Log In</h2>
+    <form method="post">
+    {% csrf_token %}
+    {{ login_form.as_p }}
+    <button type="submit" name="login">Log In</button>
+    </form>
+
+
+{% endblock body %}

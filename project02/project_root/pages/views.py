@@ -1,7 +1,8 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseRedirect
 from .models import Page
 import requests
+from django.core.mail import send_mail, get_connection
 from .contact import ContactForm
 
 # index.html views
@@ -44,7 +45,6 @@ def content(request, pagename=''):
         'title': pg.title,
         'bodycontents': pg.bodycontent,
         'page_list': Page.objects.all(),
-        'pic': pg.pic,
         'show': show,
         'seasons': pg.seasons,
         'episodes': pg.episodes
@@ -64,7 +64,7 @@ def contact(request):
 				cd['subject'],
 				cd['message'],
 				cd.get('email', 'noreply@dcu.ie'),
-				['student@dcu.ie'], # change this
+				['fabiana.carbonellnavas2@mail.dcu.ie'],
 				connection=con
 			)
 			return HttpResponseRedirect('/contact?submitted=True')

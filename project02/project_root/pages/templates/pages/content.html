@@ -75,5 +75,21 @@
     </form>
   </div>
 
+  <div class="next">
+    <div class="title-wrapper">
+      <h4>Go Onto the Next Rec:</h4>
+
+      <ul>
+        {% for page in page_list %}
+          {% if page.permalink != "/" %}
+                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+
+  </div>
+
 
 {% endblock body %}

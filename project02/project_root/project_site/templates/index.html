@@ -24,6 +24,7 @@
                         {% endfor %}
                         <li><a href="{% url 'ratings' %}">Ratings</a></li>
                         <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                        <li><a href="{% url 'all_shows' %}">Show List</a></li>
                     
                     </ul>
                 </nav>
@@ -77,6 +78,12 @@
                           <ul>
                             <li><a href="{% url 'ratings' %}">Ratings</a></li>
                           </ul>
+                          <p>Check out our collection of amateur shows and add you own for others to give a try:</p>
+                          <ul>
+                            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+                            <li><a href="{% url 'add_show' %}">Add Show</a></li>
+                          </ul>
+                          <br>
                     </div>
                 
             </section>

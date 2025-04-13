@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
-from . models import Rate, Recs
-from django.views.generic import ListView
+from . models import Rate, Recs, AddedShow
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
+from . forms import AddedShowForm
 import random
 import requests
 
@@ -39,3 +41,26 @@ class Recs(ListView):
 
         context['show'] = show
         return context
+
+class AddShowView(CreateView):
+    model = AddedShow
+    form_class = AddedShowForm
+    template_name = 'extra/add_show.html'
+    success_url = reverse_lazy('all_shows')
+
+
+class AllShowsView(ListView):
+    model = AddedShow
+    template_name = 'extra/all_shows.html'
+    context_object_name = 'shows'
+
+class ShowUpdate(UpdateView):
+  model = AddedShow
+  template_name = "extra/show_update.html"
+  fields = ['title', 'genre', 'episodes', 'description', 'poster']
+
+class ShowDelete(DeleteView):
+  model = AddedShow
+  template_name = "extra/show_delete.html"
+  success_url = reverse_lazy("all_shows")
+  context_object_name = 'show'
