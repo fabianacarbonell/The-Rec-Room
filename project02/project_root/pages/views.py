@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Page
 import requests
+from .contact import ContactForm
 
 # index.html views
 def index(request, pagename=''):
@@ -16,7 +17,6 @@ def index(request, pagename=''):
 
 
 
-# content views
 SHOWS_BY_PAGE = {
     '/rec1': 169,   #Breaking bad
     '/rec2': 179,  # The Wire
@@ -50,3 +50,31 @@ def content(request, pagename=''):
         'episodes': pg.episodes
     }
     return render(request, 'pages/content.html', context)
+
+
+
+def contact(request):
+	submitted = False
+	if request.method == 'POST':
+		form = ContactForm(request.POST)
+		if form.is_valid():
+			cd = form.cleaned_data
+			con = get_connection('django.core.mail.backends.console.EmailBackend')
+			send_mail(
+				cd['subject'],
+				cd['message'],
+				cd.get('email', 'noreply@dcu.ie'),
+				['student@dcu.ie'], # change this
+				connection=con
+			)
+			return HttpResponseRedirect('/contact?submitted=True')
+	else:
+		form = ContactForm()
+		if 'submitted' in request.GET:
+			submitted = True
+	context = {
+		'form': form,
+		'page_list': Page.objects.all(),
+		'submitted': submitted
+	}
+	return render(request, 'pages/contact.html', context)

@@ -16,6 +16,7 @@
             <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
             <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
             <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
       
           </ul>
       </nav>
@@ -23,7 +24,34 @@
 
 {% block body %}
 
-    <h2>Your TV Show Recommendation</h2>
-    <p><strong>The Bear</strong> — A brilliant chef drama about chaos and ambition in a family restaurant.</p>
+    <div class="title-wrapper">
+      <div class="line"></div>
+      <h1 class="name">{{ show.name }}</h1>
+      <div class="line"></div>
+    </div>
+  
+    <div class="content-wrapper">
+  
+      <img src="{{ show.image.medium }}" alt="{{ show.name }}" class="poster">
+  
+      <div class="info-box">
+        <h2>Show Info</h2>
+        <p><strong>Rating:</strong> {{ show.rating.average }} (IMDb)</p>
+        <p><strong>Seasons:</strong> 1</p>
+        <p><strong>Total Episodes:</strong> 10</p>
+        <p><strong>Status:</strong> {{ show.status }}</p>
+        <p><strong>Genres:</strong> {{ show.genres }}</p>
+      </div>
+  
+    </div>
+  
+    <div class="summary">{{ show.summary|safe }}</div>
+  
+    <br>
+    <br>
+
+    <div class="homebutton">
+      <button class="h-button"><a href="{% url 'pages-index' %}">Back to Home Page</a></button>
+    </div>
 
 {% endblock body %}
