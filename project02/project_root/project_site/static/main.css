@@ -257,6 +257,7 @@ form th, form td {
 }
 
 .rec-picks {
+  background-image: url(back.png);
   max-width: 700px;
   align-items: center;
   justify-content: center;
@@ -279,6 +280,7 @@ form th, form td {
   padding: 20px; 
   border: 2px solid #e17a3b;
   border-radius: 20px;
+  font-weight: bold;
 }
 
 .rec-picks ul li a {
@@ -632,4 +634,56 @@ footer {
 .add-show a {
   text-decoration: none;
   color: #ccc;
+}
+
+.edit-show-container {
+  max-width: 600px;
+  margin: 50px auto;
+  border-radius: 15px;
+}
+
+
+.edit-show-form p {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  font-family: 'Lucida Sans', sans-serif;
+}
+
+.edit-show-form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.edit-show-form input,
+.edit-show-form textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  font-family: 'Lucida Sans', sans-serif;
+}
+
+.button-e {
+  display: block;
+  background-color: #2e7f3b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 20px auto 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-e:hover {
+  background-color: #1e5427;
+}
+
+.del-but {
+  width: 200px;
+  background-color: #8d3185;
+  color: #888;
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: bold;
 }

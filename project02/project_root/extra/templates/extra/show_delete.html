@@ -25,13 +25,18 @@
 
 {% block body %}
 
-    <h2>Delete Show</h2>
-            <form method="post">
-                <div>
-                {% csrf_token %}
-                <p>Are you sure you want to delete "{{ show.title }}"?</p>
-                <input type="submit" value="Confirm" />
-                </div>
-            </form>
+    <div class="title-wrapper">
+        <div class="line"></div>
+        <h2 class="nameh2">Delete</h2>
+        <div class="line"></div>
+    </div>
+
+    <form method="post">
+        <div>
+            {% csrf_token %}
+            <p>Are you sure you want to delete "{{ show.title }}"?</p>
+            <input  class = "del-but" type="submit" value="Confirm" />
+        </div>
+    </form>
 
 {% endblock body %}

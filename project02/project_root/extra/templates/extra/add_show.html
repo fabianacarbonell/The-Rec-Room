@@ -25,13 +25,20 @@
 
 {% block body %}
 
-    <h2>Add Your TV Show</h2>
+  <div class="title-wrapper">
+    <div class="line"></div>
+    <h1 class="name">Add Your Show</h1>
+    <div class="line"></div>
+  </div>
 
-    <form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Add Show</button>
+  <div class="edit-show-container">
+
+    <form method="post" enctype="multipart/form-data" class="edit-show-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button-e">Save Changes</button>
     </form>
+  </div>
 
 
 
