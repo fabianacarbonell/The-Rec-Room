@@ -1,26 +1,95 @@
 {% extends "index.html" %}
 {% load static %}
+
 {% block title %}
 	{{ title }}
 {% endblock title %}
 
-{% block body %}
-<h1>{{ title }}</h1>
-{% autoescape off %}
-{% autoescape off %}
-<img src="{{ pic.url }}"/>
-{% endautoescape %}
-<p>{{ bodycontents }}</p>
-{% endautoescape %}
 
-{% if show %}
-<div class="recommendation">
-  <h3>{{ show.name }}</h3>
-  <img src="{{ show.image.medium }}" alt="{{ show.name }}">
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">{{ title }}</h1>{% endblock headertitle %}
+
+{% block body %}
+  <div class="title-wrapper">
+    <div class="line"></div>
+    <h1 class="name">{{ show.name }}</h1>
+    <div class="line"></div>
+  </div>
+
+  <div class="content-wrapper">
+
+    <img src="{{ show.image.medium }}" alt="{{ show.name }}" class="poster">
+
+    <div class="info-box">
+      <h2>Show Info</h2>
+      <p><strong>Rating:</strong> {{ show.rating.average }} (IMDb)</p>
+      <p><strong>Seasons:</strong> {{ seasons }}</p>
+      <p><strong>Total Episodes:</strong> {{ episodes }}</p>
+      <p><strong>Status:</strong> {{ show.status }}</p>
+      <p><strong>Genres:</strong> {{ show.genres }}</p>
+
+
+
+      
+    </div>
+
+  </div>
+
   <div class="summary">{{ show.summary|safe }}</div>
-</div>
-{% else %}
-<p>No show found for this page.</p>
-{% endif %}
+
+  <br>
+  <br>
+
+
+  <div class="comment">
+    <div class="title-wrapper">
+      <div class="line"></div>
+      <h3 class="nameh3">Have you watched {{ show.name }} before?</h3>
+      <div class="line"></div>
+    </div>
+    <h4>Rate it!</h4>
+
+    <form class="show-rev">
+      <div class="star-rating">
+        <input type="radio" id="star5" name="rating" value="5">
+        <label for="star5">&#9733;</label>
+        <input type="radio" id="star4" name="rating" value="4">
+        <label for="star4">&#9733;</label>
+        <input type="radio" id="star3" name="rating" value="3">
+        <label for="star3">&#9733;</label>
+        <input type="radio" id="star2" name="rating" value="2">
+        <label for="star2">&#9733;</label>
+        <input type="radio" id="star1" name="rating" value="1">
+        <label for="star1">&#9733;</label>
+      </div>
+    
+      <br>
+      <br>
+    
+      <label for="review">Leave us your review!</label>
+      <br>
+      <textarea id="review" name="review" rows="7" cols="70" placeholder="Write your review here..."></textarea>
+    
+      <br><br>
+    
+      <button type="submit" class="r-button">Submit</button>
+    </form>
+  </div>
+
+  <div class="next">
+    <div class="title-wrapper">
+      <h4>Go Onto the Next Rec:</h4>
+
+      <ul>
+        {% for page in page_list %}
+          {% if page.permalink != "/" %}
+                <li><a href="{{ page.permalink }}">{{ page.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+
+  </div>
+
 
 {% endblock body %}

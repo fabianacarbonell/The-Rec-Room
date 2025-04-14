@@ -1,0 +1,72 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}All Shows{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Amateur Show Collection</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+      
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+    <div class="title-wrapperr">
+        <div class="line"></div>
+        <h1 class="name">All Amateur Shows</h1>
+        <div class="line"></div>
+    </div>
+
+    <div class="ashowsall">
+        <ul>
+        {% for show in shows %}
+            <li>
+                <div class="ashow">
+                    {% if show.poster %}
+                        <img src="{{ show.poster.url }}" alt="{{ show.title }}">
+                    {% endif %}
+    
+                    <div class="ashow-content">
+                        <h3>{{ show.title }}</h3>
+                        <p>Genre: {{ show.genre }}</p>
+                        <p>Episodes: {{ show.episodes }}</p>
+                        <p>{{ show.description }}</p>
+    
+                        <p>
+                            <a href="{% url 'show_update' show.pk %}">Edit</a> |
+                            <a href="{% url 'show_delete' show.pk %}">Delete</a>
+                        </p>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+
+    <div class="add-show">
+        <div class="title-wrapperr">
+            <div class="line"></div>
+            <h2 class="nameh2">Want to add your own amateur show?</h2>
+            <div class="line"></div>
+        </div>
+        <a href="{% url 'add_show' %}"><button class="add-b">Add here!</button></a>
+    </div>
+
+
+
+
+{% endblock body %}
