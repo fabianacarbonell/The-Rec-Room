@@ -5,6 +5,9 @@ from django.conf.urls.static import static
 from django.conf import settings
 
 urlpatterns = [
+    path('register/', views.register_view, name='register'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
     path('add-show/', AddShowView.as_view(), name='add_show'),
     path('all-shows/', AllShowsView.as_view(), name='all_shows'),
     path('recs/', views.Recs.as_view(), name='recs'),
