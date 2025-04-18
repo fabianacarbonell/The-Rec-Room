@@ -84,6 +84,7 @@ class ShowUpdate(UpdateView):
   model = AddedShow
   template_name = "extra/show_update.html"
   fields = ['title', 'genre', 'episodes', 'description', 'poster']
+  success_url = reverse_lazy("all_shows")
 
 class ShowDelete(DeleteView):
   model = AddedShow

@@ -41,7 +41,7 @@
         <form method="post" enctype="multipart/form-data" class="edit-show-form">
             {% csrf_token %}
             {{ form.as_p }}
-            <button type="submit" class="button-e">Save Changes</button>
+            <a href="{% url 'all_shows'%}"><button type="submit" class="button-e">Save Changes</button></a>
         </form>
     </div>
 
