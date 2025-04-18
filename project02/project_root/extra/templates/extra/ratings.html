@@ -1,0 +1,91 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Ratings{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Rate the Shows!</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+      
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+        <div class="title-wrapper">
+          <div class="line"></div>
+          <h1 class="name">Rate the Shows!</h1>
+          <div class="line"></div>
+        </div>
+
+        <div class="intro">
+          <p>Have you finished the show you were watching and now you're dreading
+            the process of finding another show that you will love as much as your last?
+            <br>
+            <br>
+            <br>
+            Well dont worry because here you can rate the shows you have previously watched
+            and we will give you a recommendation we are sure you will love!
+            <br>
+            <br>
+            <br>
+            So c'mon! Rate the shows you've watched and see
+            what will be next on your watch list! Don't worry if you haven't watched a show in the list, you can just skip it and go onto the next :)
+        
+          </p>
+        </div>
+
+        <form>
+          <table>
+            <tr>
+              <th>Show</th>
+              <th>Your Rating</th>
+            </tr>
+            {% for show in tvshows %}
+            <tr>
+              <td>{{ show.tvshow_name }}</td>
+              <td>
+                <div class="star-rating">
+                  <input type="radio" id="star5-{{ show.id }}" name="rating-{{ show.id }}" value="5">
+                  <label for="star5-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star4-{{ show.id }}" name="rating-{{ show.id }}" value="4">
+                  <label for="star4-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star3-{{ show.id }}" name="rating-{{ show.id }}" value="3">
+                  <label for="star3-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star2-{{ show.id }}" name="rating-{{ show.id }}" value="2">
+                  <label for="star2-{{ show.id }}">&#9733;</label>
+                  <input type="radio" id="star1-{{ show.id }}" name="rating-{{ show.id }}" value="1">
+                  <label for="star1-{{ show.id }}">&#9733;</label>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </table>
+
+          <br>
+
+          <a href="{% url 'recs' %}" class="ar-button">
+            <button type="button" class="r-button">Get Recommendation</button>
+          </a>
+        </form>
+
+{% endblock body %}

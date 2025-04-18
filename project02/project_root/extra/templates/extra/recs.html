@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Recommendation{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Your Next Watch...</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+              <li><a href="{% url 'login' %}">Login</a></li>
+              <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+      
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+    <div class="title-wrapper">
+      <div class="line"></div>
+      <h1 class="name">{{ show.name }}</h1>
+      <div class="line"></div>
+    </div>
+  
+    <div class="content-wrapper">
+  
+      <img src="{{ show.image.medium }}" alt="{{ show.name }}" class="poster">
+  
+      <div class="info-box">
+        <h2>Show Info</h2>
+        <p><strong>Rating:</strong> {{ show.rating.average }} (IMDb)</p>
+        <p><strong>Seasons:</strong> 1</p>
+        <p><strong>Total Episodes:</strong> 10</p>
+        <p><strong>Status:</strong> {{ show.status }}</p>
+        <p><strong>Genres:</strong> {{ show.genres }}</p>
+      </div>
+  
+    </div>
+  
+    <div class="summary">{{ show.summary|safe }}</div>
+  
+    <br>
+    <br>
+
+    <div class="homebutton">
+      <button class="h-button"><a href="{% url 'pages-index' %}">Back to Home Page</a></button>
+    </div>
+
+{% endblock body %}

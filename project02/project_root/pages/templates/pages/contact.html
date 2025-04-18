@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}
+	Contact Us
+{% endblock title %}
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Contact Us!</h1>{% endblock headertitle %}
+
+{% block body %}
+
+<div class="title-wrapper">
+    <div class="line"></div>
+    <h2 class="nameh2">Contact Us!</h2>
+    <div class="line"></div>
+</div>
+
+{% if submitted %}
+    <div class="succ">
+        <p class="success">
+        Your message was submitted successfully. <br><br>Thank you! :)
+        </p>
+        <div class="homebutton">
+            <button class="h-button"><a href="{% url 'pages-index' %}">Back to Home Page</a></button>
+        </div>
+    </div>
+
+{% else %}
+    <form action="" method="post" novalidate>
+    <table>
+        {{ form.as_table }}
+        <tr>
+            <td>&nbsp;</td>
+            <td><input type="submit" value="Submit" class="button-cs"></td>
+        </tr>
+    </table>
+    {% csrf_token %}
+    </form>
+{% endif %}
+
+
+{% endblock body %}

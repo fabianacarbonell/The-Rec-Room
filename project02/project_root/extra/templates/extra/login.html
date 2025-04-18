@@ -1,0 +1,142 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Login - TV Shows{% endblock %}
+
+{% block extra_head %}
+<style>
+    .purple-bg {
+        background-color: #000000;
+        min-height: calc(100vh - 120px);
+        display: flex;
+        align-items: center;
+        padding: 40px 0;
+    }
+    
+    .login-card {
+        background: rgb(0, 148, 155);
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+    
+    .login-form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    
+    .login-form input:focus {
+        border-color: #6a0dad;
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(106, 13, 173, 0.2);
+    }
+    
+    .login-form button {
+        background-color: #000000;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 10px;
+    }
+    
+    .login-form button:hover {
+        background-color: #5a0b9d;
+    }
+    
+    .form-title {
+        color: #ffffff;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    
+    .reg-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #666;
+    }
+    
+    .reg-link a {
+        color: #6a0dad;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .reg-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+<div class="purple-bg">
+    <div class="login-card">
+        <h2 class="form-title">Welcome Back!</h2>
+        
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div style="color: red; margin-bottom: 15px;">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div>
+                <label for="id_username" style="display: block; margin-bottom: 5px;">
+                    Username
+                    <span style="color: red;">*</span>
+                </label>
+                <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username">
+            </div>
+            
+            <div>
+                <label for="id_password" style="display: block; margin-bottom: 5px;">
+                    Password
+                    <span style="color: red;">*</span>
+                </label>
+                <input type="password" name="password" autocomplete="current-password" required id="id_password">
+            </div>
+            
+            <button type="submit">Login</button>
+            
+            <div class="reg-link">
+                Don't have an account? <a href="{% url 'register' %}">Register here</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

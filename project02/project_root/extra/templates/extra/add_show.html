@@ -1,0 +1,50 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block title %}Add Show{% endblock title %}
+
+
+
+{% block headertitle %}<h3 class="content-sub">The Rec Room</h3><h1 class="content-title">Add your show</h1>{% endblock headertitle %}
+
+
+{% block nav %}
+      <nav class="navbar">
+          <ul>
+            <li><a href="{% url 'pages-index' %}">Home</a></li>
+            <li><a href="{% url 'pages-content' 'rec1' %}">Rec 1</a></li>
+            <li><a href="{% url 'pages-content' 'rec2' %}">Rec 2</a></li>
+            <li><a href="{% url 'pages-content' 'rec3' %}">Rec 3</a></li>
+            <li><a href="{% url 'ratings' %}">Ratings</a></li>
+            <li><a href="{% url 'contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'all_shows' %}">Show List</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+            {% endif %}
+          </ul>
+      </nav>
+{% endblock nav %}
+
+{% block body %}
+
+  <div class="title-wrapper">
+    <div class="line"></div>
+    <h1 class="name">Add Your Show</h1>
+    <div class="line"></div>
+  </div>
+
+  <div class="edit-show-container">
+
+    <form method="post" enctype="multipart/form-data" class="edit-show-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button-e">Save Changes</button>
+    </form>
+  </div>
+
+
+
+{% endblock body %}
