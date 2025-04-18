@@ -3,10 +3,36 @@ from . models import Rate, Recs, AddedShow
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from . forms import AddedShowForm
-import random
 import requests
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login, logout
 
-# Create your views here.
+def register_view(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('pages-index')
+    else:
+        form = UserCreationForm()
+    
+    return render(request, 'extra/registration.html', {'form': form})
+
+def login_view(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect('pages-index')
+    else:
+        form = AuthenticationForm()
+    return render(request, 'extra/login.html', {'form': form})
+
+def logout_view(request):
+    logout(request)
+    return redirect('pages-index')
 
 def index(request, pagename=''):
     pagename = '/' + pagename
@@ -58,6 +84,7 @@ class ShowUpdate(UpdateView):
   model = AddedShow
   template_name = "extra/show_update.html"
   fields = ['title', 'genre', 'episodes', 'description', 'poster']
+  success_url = reverse_lazy("all_shows")
 
 class ShowDelete(DeleteView):
   model = AddedShow

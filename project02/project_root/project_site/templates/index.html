@@ -10,7 +10,7 @@
     </head>
 
     <body>
-        
+      {% block extra_head %}{% endblock %}
         <div class="header">
             <div class="title">
                 {% block headertitle %}<h1 class="index-title">The Rec Room</h1>{% endblock headertitle %}
@@ -25,7 +25,12 @@
                         <li><a href="{% url 'ratings' %}">Ratings</a></li>
                         <li><a href="{% url 'contact' %}">Contact Us</a></li>
                         <li><a href="{% url 'all_shows' %}">Show List</a></li>
-                    
+                      {% if user.is_authenticated %}
+                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                      {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                      {% endif %}
                     </ul>
                 </nav>
             {% endblock nav %}
@@ -33,7 +38,6 @@
         
 
         {% block body %}
-            <!-- Homepage Content -->
             <section id="hero">
                 <div class="intro-desc">
                     <br>
@@ -82,6 +86,12 @@
                           <ul>
                             <li><a href="{% url 'all_shows' %}">Show List</a></li>
                             <li><a href="{% url 'add_show' %}">Add Show</a></li>
+                            {% if user.is_authenticated %}
+                            <li><a href="{% url 'logout' %}">Logout</a></li>
+                          {% else %}
+                            <li><a href="{% url 'login' %}">Login</a></li>
+              
+                          {% endif %}
                           </ul>
                           <br>
                     </div>
@@ -189,6 +199,7 @@
             <br>
             <br>
         {% endblock body %}
+        {% block extra_js %}{% endblock %}
 
         <footer id="footer">
             Copyright &copy; The Rec Room <br>
